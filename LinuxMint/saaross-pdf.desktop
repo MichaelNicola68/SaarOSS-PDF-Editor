@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=SaarOSS PDF Editor
+GenericName=PDF Editor
+GenericName[de]=PDF-Editor
+Comment=Read, edit, protect, print and scan PDFs
+Comment[de]=PDFs lesen, bearbeiten, schützen, drucken und scannen
+Exec=/usr/bin/saaross-pdf %f
+TryExec=/usr/bin/saaross-pdf
+Icon=saaross-pdf
+Terminal=false
+Categories=Office;Graphics;Viewer;
+MimeType=application/pdf;
+Keywords=PDF;Editor;Scan;OCR;Print;Redact;
+Keywords[de]=PDF;Editor;Scannen;OCR;Drucken;Schwärzen;
+StartupNotify=false
