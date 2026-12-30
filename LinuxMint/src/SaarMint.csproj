@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <TargetFramework>net10.0</TargetFramework>
+  <OutputType>Exe</OutputType>
+  <Nullable>enable</Nullable>
+  <ImplicitUsings>enable</ImplicitUsings>
+  <Version>1.1.0</Version>
+  <AssemblyName>saaross-pdf</AssemblyName>
+  <Product>SaarOSS PDF Editor</Product>
+  <Company>SaarOSS.de</Company>
+  <Copyright>Michael Nicola · Programmiert von ChatGPT</Copyright>
+  <DebugType>none</DebugType>
+  <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  <RuntimeIdentifiers>linux-x64;win-x64</RuntimeIdentifiers>
+ </PropertyGroup>
+ <ItemGroup>
+  <PackageReference Include="Avalonia.Desktop" Version="12.2.1"/>
+  <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1"/>
+  <PackageReference Include="Avalonia.Headless" Version="12.2.1"/>
+  <PackageDownload Include="PDFsharp" Version="[6.2.2]"/>
+  <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.1"/>
+  <Reference Include="PdfSharp"><HintPath>$(NuGetPackageRoot)/pdfsharp/6.2.2/lib/net8.0/PdfSharp.dll</HintPath></Reference>
+  <Reference Include="PdfSharp.Shared"><HintPath>$(NuGetPackageRoot)/pdfsharp/6.2.2/lib/net8.0/PdfSharp.Shared.dll</HintPath></Reference>
+  <Reference Include="PdfSharp.System"><HintPath>$(NuGetPackageRoot)/pdfsharp/6.2.2/lib/net8.0/PdfSharp.System.dll</HintPath></Reference>
+  <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="3.119.4"/>
+  <Content Include="Logo.png" CopyToOutputDirectory="PreserveNewest"/>
+ </ItemGroup>
+</Project>
+
