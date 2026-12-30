@@ -1,0 +1,47 @@
+SaarOSS PDF Editor 1.0.0
+Michael Nicola · saaross.de · Programmiert von ChatGPT
+GPL-3.0-only für den eigenen Quellcode. Die Lizenztexte liegen bei.
+
+Build unter Windows x64 mit .NET 10 SDK und Zugang zu NuGet oder lokalem Paketcache.
+Getestete Umgebung .NET SDK 10.0.405, Runtime 10.0.16, WiX Toolset 5.0.2.
+Build.cmd in einem eigenen entpackten Entwicklungsordner starten. Das Skript baut
+die EXE, startet die integrierten Prüfungen und erstellt ein MSI im Arbeitsordner.
+Es führt keine Installation durch. Der lokale Schalter LocalLinkPack bezieht sich
+auf die Version 10.0.15 der ILLink-Buildwerkzeuge. Kein Trimming. Vor einer
+neuen Veröffentlichung Abhängigkeiten aktualisieren, erneut testen und signieren.
+
+Für den Selbsttest der fertigen EXE ein neues Zielverzeichnis angeben.
+SaarOSS.PDF.exe --test NeuerTestordner
+Das Testprogramm erzeugt ausschließlich künstliche Dokumente, Bildschirmansichten
+der eigenen Anwendung und ein Prüfprotokoll. Kein physischer Druck oder Scan.
+Erfolgscode 0. Bei Fehler 1 die Test.txt lesen. Code 2 bedeutet, dass der
+Testordner bereits Dateien enthält.
+
+Bausteine
+Core.cs         Bearbeitung, geschütztes Projekt, PDF-Import und -Export
+Verify.cs       PDF-Nachkontrolle und Schreiben nativer Texte
+Editor.xaml     Hauptfenster
+Editor.xaml.cs  Werkzeuge, Seitenvorschau und Vergleich
+Edit.cs         Maus, Tastatur und Verlauf
+Dialogs.cs      Speichern, Export und OCR
+Devices.cs      WIA, Bildimport und Druck
+Checks.cs       Integrationstests mit Beispieldateien
+UiTests.cs      Fensterprüfung in beiden Sprachen
+Setup.wxs       MSI für das aktuelle Windows-Konto
+
+Windows-OCR ist eine optionale Funktion. Die Verfügbarkeit hängt von Windows,
+der installierten Erkennungssprache und der Ausführungsumgebung ab. Microsoft
+dokumentiert die API für Desktop-Apps mit Paketidentität. Die vorliegende
+nicht als MSIX verpackte Anwendung behandelt deren Fehlen als regulären Fall.
+https://learn.microsoft.com/uwp/api/windows.media.ocr
+https://docs.pdfsharp.net/PDFsharp/Topics/PDF-Features/Encryption.html
+https://learn.microsoft.com/dotnet/standard/security/how-to-use-data-protection
+https://learn.microsoft.com/en-us/previous-versions/windows/desktop/wiaaut/-wiaaut-icommondialog-showacquireimage
+
+Grenzen der Tests
+Keine Zertifizierung, kein Penetrationstest oder Nachweis der Übereinstimmung
+mit allen PDF-Varianten. Bei komplexen Dokumenten das Ergebnis mit dem Original
+und bei Bedarf in einem weiteren PDF-Programm vergleichen. Die Schwärzungsprüfung
+kontrolliert die Innenbereiche der gewählten Rechtecke. Sie kann sensible Angaben
+außerhalb dieser Bereiche nicht ausschließen. Hardware, Installation und
+Deinstallation in einer unabhängigen Windows-Testumgebung vor Verteilung prüfen.

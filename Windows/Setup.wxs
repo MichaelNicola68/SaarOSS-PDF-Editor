@@ -1,0 +1,28 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+ <Package Name="SaarOSS PDF Editor" Manufacturer="SaarOSS.de" Version="1.0.0" Language="1031" Codepage="1252" UpgradeCode="F3EE0D4C-8E59-482B-BB36-7C04B0107A77" Scope="perUser" InstallerVersion="500">
+  <MajorUpgrade DowngradeErrorMessage="Eine neuere Version ist bereits installiert. A newer version is installed."/>
+  <MediaTemplate EmbedCab="yes" CompressionLevel="none"/>
+  <Icon Id="Saar.ico" SourceFile="src\Saar.ico"/>
+  <Property Id="ARPPRODUCTICON" Value="Saar.ico"/>
+  <StandardDirectory Id="ProgramMenuFolder"/>
+  <StandardDirectory Id="DesktopFolder"/>
+  <StandardDirectory Id="LocalAppDataFolder">
+   <Directory Id="ManufacturerDir" Name="SaarOSS">
+    <Directory Id="INSTALLFOLDER" Name="PDF Editor">
+     <Component Id="Editor" Guid="03BBA7CB-4531-4293-A32C-3BB3CD73611D">
+      <File Id="Exe" Source="publish\SaarOSS.PDF.exe"/>
+      <File Id="Copying" Source="GPL-3.0.txt"/>
+      <File Id="Notices" Source="Lizenzen.txt"/>
+      <File Id="Help" Source="Anleitung.html"/>
+      <Shortcut Id="Desktop" Directory="DesktopFolder" Name="SaarOSS PDF Editor" WorkingDirectory="INSTALLFOLDER" Target="[#Exe]" Icon="Saar.ico"/>
+      <Shortcut Id="Menu" Directory="ProgramMenuFolder" Name="SaarOSS PDF Editor" WorkingDirectory="INSTALLFOLDER" Target="[#Exe]" Icon="Saar.ico"/>
+      <RegistryValue Root="HKCU" Key="Software\SaarOSS\PDFEditor" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
+      <RemoveFolder Id="RemoveInstallDir" On="uninstall" Directory="INSTALLFOLDER"/>
+      <RemoveFolder Id="RemoveManufacturerDir" On="uninstall" Directory="ManufacturerDir"/>
+     </Component>
+    </Directory>
+    </Directory>
+  </StandardDirectory>
+  <Feature Id="Complete" Title="SaarOSS PDF Editor" Level="1"><ComponentRef Id="Editor"/></Feature>
+ </Package>
+</Wix>
