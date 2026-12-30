@@ -1,0 +1,3 @@
+b94692f78b314176b85f17c5ec97d049d6242b9b0daaa9ac8ae588c0b64b8235  SaarOSS-PDF-Editor-1.0.0-Setup-x64.zip
+b235bf149c74d92d592b3c6c71a40a90bfc1dc75ef35400c8bbb69b15397e4cb  SaarOSS-PDF-Editor-1.0.0-Portable-x64.zip
+e57f1775150fbd5c57a87bc0cb05d7bdb206a66d68aa0903a0e710299bb496b7  SaarOSS-PDF-Editor-1.1.0-Linux-Mint-x64.zip
