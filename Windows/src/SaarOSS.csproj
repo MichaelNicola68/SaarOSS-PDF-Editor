@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <OutputType>WinExe</OutputType>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>SaarOSS.PDF</AssemblyName>
+    <Product>SaarOSS PDF-Editor</Product>
+    <Company>SaarOSS.de</Company>
+    <Copyright>Michael Nicola · Programmiert von ChatGPT</Copyright>
+    <Version>1.0.0</Version>
+    <ApplicationIcon Condition="Exists('Saar.ico')">Saar.ico</ApplicationIcon>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>de</SatelliteResourceLanguages>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup><Resource Include="Saar.ico;Logo.png"/><KnownILLinkPack Update="Microsoft.NET.ILLink.Tasks" ILLinkPackVersion="10.0.15" Condition="'$(LocalLinkPack)'=='true'" /><PackageReference Include="PDFsharp-WPF" Version="6.2.2" /></ItemGroup>
+</Project>
+
+
+
